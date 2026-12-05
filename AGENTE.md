@@ -10,7 +10,7 @@ Corre en la nube de Claude, sobre el repositorio de GitHub `estrellahipica/estre
    Buffer gratis permite máximo 10 publicaciones programadas a la vez: si no hay cupo, dejar las que no quepan como borrador y avisar.
 2. **Nunca subir imágenes al servidor de estrellahipica.cl.** Las imágenes se guardan en este repositorio de GitHub (carpeta `dias/`) y Buffer las toma desde su enlace público.
 3. Las **historias van sin texto** (`text: ""`). Nada de notas internas en los textos.
-4. Si hoy no hay carreras, no se hace nada: se informa y se termina.
+4. Si hoy no hay carreras, no se crea nada: solo se hace la limpieza diaria (paso 0 del Proceso, con su propio commit y push), se informa y se termina.
 5. Solo se usan datos reales de la web. Si un dato no está, se cambia la fila por otro dato real; nunca se inventa.
 
 ## Datos de la jornada
@@ -76,6 +76,7 @@ Hay 3 estilos. **Se turnan por día con carreras**: todas las piezas del mismo d
 
 ## Proceso
 
+0. **Limpieza diaria (antes de todo, ya en `main` actualizada):** quitar lo que ya se usó y no se vuelve a usar: cada carpeta `dias/AAAA-MM-DD` anterior a hoy (y cualquier otra carpeta dentro de `dias/` que no sea de hoy) con `git rm -r`, y el contenido de `trabajo/`. Buffer guarda su propia copia de cada imagen al crear la publicación. No borrar nada más. Ese borrado va en el mismo commit del paso 6; anotar en el resumen qué se borró.
 1. Ir a la rama principal actualizada (`git checkout main && git pull`) y copiar `plantillas/*` a `trabajo/` (empezar siempre limpio: `rm -f trabajo/*.html trabajo/*.png trabajo/*.css; cp plantillas/* trabajo/`).
 2. Editar los HTML de `trabajo/` con los datos del día.
 3. Renderizar: `bash render.sh` (instala Playwright y Chromium si faltan; también acepta nombres: `bash render.sh historia-fijo`).
