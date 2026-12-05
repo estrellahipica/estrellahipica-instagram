@@ -110,7 +110,7 @@ body, .serif, .row .lab, .row .val, .logo * { font-variant-numeric: lining-nums;
 /* ================= ESTILOS VISUALES (rotan por día) =================
    <body class="estilo-foto">  o  <body class="estilo-pista">  (sin clase = clásico)
    Foto: --foto (url) y --foto-pos (encuadre), en el style del body.        */
-body.estilo-foto, body.estilo-pista { isolation: isolate; --foto: url('../fondos/caballo-7.webp'); --foto-pos: 62% 40%; }
+body.estilo-foto, body.estilo-pista { isolation: isolate; --foto: url('../fondos/caballo-naranja.jpg'); --foto-pos: 62% 40%; }
 body.estilo-foto::before, body.estilo-pista::before {
   content: ""; position: absolute; inset: 0; z-index: -2;
   background: var(--foto) var(--foto-pos) / cover no-repeat;

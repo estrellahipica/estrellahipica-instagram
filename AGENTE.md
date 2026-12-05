@@ -69,7 +69,7 @@ Hay 3 estilos. **Se turnan por día con carreras**: todas las piezas del mismo d
 | 3 | Pista (foto nítida arriba que se funde en verde hípico) | `<body class="estilo-pista">` |
 
 - Para saber cuál toca: `ultimo_estilo` en `estado.json` (después del 3 vuelve al 1). Actualizarlo junto con `ultimo_tema_publicidad`. Si `estado.json` ya tiene la fecha de hoy, repetir ese estilo.
-- Fotos de fondo en `fondos/`. Si hay más de una, **rotar la foto** también (`ultima_foto` en `estado.json`). Elegir la foto con `style="--foto:url('../fondos/<archivo>')"` en el `<body>`.
+- Fotos de fondo: rotar en este orden (una por día con carreras): `caballo-naranja.jpg` (nuestros colores) → `caballo-azul.webp` → `caballo-rojo.jpg` → `caballo-verde.jpg` → `caballo-amarillo.jpg` → `caballo-morado.jpg` → vuelve a naranja. Si agregan fotos nuevas a la carpeta de fondos, sumarlas al final de la rotación. La foto se guarda en `ultima_foto` de `estado.json`. Elegir la foto con `style="--foto:url('../fondos/<archivo>')"` en el `<body>`.
 - Encuadre: `--foto-pos` en el mismo `style` (por ejemplo `--foto-pos: 58% 30%`). Revisar en el PNG que el caballo/jinete se vea bien arriba y que no quede una cara cortada a la mitad; si no, mover el encuadre.
 - Los estilos 2 y 3 esconden el dibujo del logo y muestran solo la marca en una cápsula oscura (lo hace `base.css`, no hay que tocar nada).
 - No inventar estilos nuevos ni cambiar colores de marca (dorado, crema, azul noche, verde hípico).
