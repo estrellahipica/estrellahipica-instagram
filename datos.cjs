@@ -25,9 +25,35 @@ const leer = () => {
   return r;
 };
 
+// First choice: the fixed file the site publishes with the names of the current files:
+// https://estrellahipica.cl/static/actual.json = {"actualizado": "...", "prog": "prog.<hash>.json", "hojas": "hojas.<hash>.json"}
+// It needs no browser. Returns true if both files were downloaded and are valid JSON.
+async function desdeActual(out) {
+  const BASE = 'https://estrellahipica.cl/static/';
+  try {
+    const r = await fetch(BASE + 'actual.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) { console.log(`actual.json: HTTP ${r.status} (aun no existe), sigo con el navegador`); return false; }
+    const a = JSON.parse(await r.text());
+    for (const k of ['prog', 'hojas']) {
+      const name = String(a[k] || '').replace(/^\.?\/?(static\/)?/, '');
+      if (!/^[\w.-]+\.json$/.test(name)) throw new Error(`actual.json no trae un nombre valido para ${k}: ${a[k]}`);
+      const u = BASE + name;
+      const f = await fetch(u);
+      if (!f.ok) throw new Error(`${k}: HTTP ${f.status} en ${u}`);
+      const body = Buffer.from(await f.arrayBuffer());
+      JSON.parse(body.toString('utf8'));
+      fs.writeFileSync(path.join(out, k + '.json'), body);
+      console.log(`${k}: OK ${u} (${body.length} bytes) -> trabajo/${k}.json`);
+    }
+    console.log(`Fuente: actual.json (actualizado: ${a.actualizado || 'sin fecha'}). prog.json trae todas las jornadas: elegir las de hoy.`);
+    return true;
+  } catch (e) { console.log('actual.json fallo: ' + e.message + ' -> sigo con el navegador'); return false; }
+}
+
 (async () => {
   const out = path.join(__dirname, 'trabajo');
   fs.mkdirSync(out, { recursive: true });
+  if (await desdeActual(out)) return;
   const base = process.argv[2] ? new Date(process.argv[2] + 'T12:00:00Z') : new Date(Date.now() - 3 * 3600e3);
   const days = [0, 1].map(k => new Date(base.getTime() + k * 86400e3));
   const browser = await chromium.launch();
