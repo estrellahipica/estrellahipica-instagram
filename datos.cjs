@@ -31,7 +31,10 @@ const leer = () => {
   const base = process.argv[2] ? new Date(process.argv[2] + 'T12:00:00Z') : new Date(Date.now() - 3 * 3600e3);
   const days = [0, 1].map(k => new Date(base.getTime() + k * 86400e3));
   const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const ctx = await browser.newContext({
+    viewport: { width: 1280, height: 900 }, locale: "es-CL", timezoneId: "America/Santiago",
+    userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  });
   let ok = null, last = null;
   for (const d of days) {
     for (const h of HIPS) {
@@ -73,6 +76,31 @@ const leer = () => {
       if (ok) break;
     }
     if (ok) break;
+  }
+  // Fallback: open the home page and click today's "Pronóstico" card in the calendar.
+  if (!ok) {
+    const page = await ctx.newPage();
+    await page.goto('https://estrellahipica.cl/', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+    await page.waitForTimeout(8000);
+    for (const f of [page, ...page.frames()]) {
+      try { const b = f.getByText('Pronóstico', { exact: true }).first(); if (await b.count()) { await b.click({ timeout: 5000 }); break; } } catch (e) {}
+    }
+    let got = {}; const t0 = Date.now();
+    while (Date.now() - t0 < WAIT) { got = await page.evaluate(leer).catch(() => ({})); if (got.prog && got.hojas) break; await page.waitForTimeout(1500); }
+    console.log(`portada + clic en Pronostico: url ${page.url()}, prog ${got.prog ? 'si' : 'no'}, hojas ${got.hojas ? 'si' : 'no'}`);
+    if (got.prog && got.hojas) {
+      for (const k of ['prog', 'hojas']) {
+        const u = got[k].u ? new URL(got[k].u, 'https://estrellahipica.cl/').href : null;
+        const body = u ? await (await ctx.request.get(u)).body() : Buffer.from(got[k].p);
+        JSON.parse(body.toString('utf8'));
+        fs.writeFileSync(path.join(out, k + '.json'), body); got[k].url = u || '(inline data-p)';
+      }
+      ok = { j: page.url(), got };
+    } else {
+      await page.screenshot({ path: path.join(out, 'datos-error.png') }).catch(() => {});
+      console.log('  captura de pantalla en trabajo/datos-error.png');
+    }
+    await page.close();
   }
   await browser.close();
   if (!ok) {
