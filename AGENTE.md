@@ -45,7 +45,7 @@ Si un nombre es largo, bajar el tamaño de letra para que no se salga.
 
 ### Temas de la publicidad (rotar, uno por día con carreras)
 
-Seguir el orden. El último tema usado está en `estado.json` (`ultimo_tema_publicidad`): usar el siguiente (después del 8 vuelve al 1) y actualizar `estado.json` con el número y la fecha en el mismo commit de las imágenes. Si `estado.json` ya tiene la fecha de hoy, repetir ese tema (la tarea se está volviendo a correr).
+Seguir el orden. El último tema usado está en `estado.json` (`ultimo_tema_publicidad`): usar el siguiente (después del 8 vuelve al 1) y actualizar `estado.json` (número y `ultima_fecha`) en el mismo commit de las imágenes. Si `estado.json` ya tiene la fecha de hoy, repetir ese tema (la tarea se está volviendo a correr).
 
 1. **Todo en un solo lugar**: resumen de todas las funciones (la plantilla tal como está).
 2. **Calendario**: jornadas de Club Hípico, Hipódromo Chile, Valparaíso Sporting y Concepción, todo el año.
@@ -58,6 +58,22 @@ Seguir el orden. El último tema usado está en `estado.json` (`ultimo_tema_publ
 
 Para cada tema, adaptar `post-web.html`: cinta con el tema, título, 4–7 filas con íconos que expliquen la función y cómo se usa, y la línea de la estrella al pie. Solo funciones reales de la web (revisarlas en estrellahipica.cl si hay duda).
 El texto de la publicación sigue la estructura de "Texto de la publicación de la web", centrado en el tema del día.
+## Estilos visuales (para que no se vean siempre iguales)
+
+Hay 3 estilos. **Se turnan por día con carreras**: todas las piezas del mismo día usan el mismo estilo (incluida la historia de resultados de la noche).
+
+| N.º | Estilo | Cómo se activa |
+|---|---|---|
+| 1 | Clásico (luces de estadio, azul noche) | `<body>` sin clase |
+| 2 | Foto (foto de fondo desenfocada + tarjeta de vidrio) | `<body class="estilo-foto">` |
+| 3 | Pista (foto nítida arriba que se funde en verde hípico) | `<body class="estilo-pista">` |
+
+- Para saber cuál toca: `ultimo_estilo` en `estado.json` (después del 3 vuelve al 1). Actualizarlo junto con `ultimo_tema_publicidad`. Si `estado.json` ya tiene la fecha de hoy, repetir ese estilo.
+- Fotos de fondo en `fondos/`. Si hay más de una, **rotar la foto** también (`ultima_foto` en `estado.json`). Elegir la foto con `style="--foto:url('../fondos/<archivo>')"` en el `<body>`.
+- Encuadre: `--foto-pos` en el mismo `style` (por ejemplo `--foto-pos: 58% 30%`). Revisar en el PNG que el caballo/jinete se vea bien arriba y que no quede una cara cortada a la mitad; si no, mover el encuadre.
+- Los estilos 2 y 3 esconden el dibujo del logo y muestran solo la marca en una cápsula oscura (lo hace `base.css`, no hay que tocar nada).
+- No inventar estilos nuevos ni cambiar colores de marca (dorado, crema, azul noche, verde hípico).
+
 ## Proceso
 
 1. Ir a la rama principal actualizada (`git checkout main && git pull`) y copiar `plantillas/*` a `trabajo/` (empezar siempre limpio: `rm -f trabajo/*.html trabajo/*.png trabajo/*.css; cp plantillas/* trabajo/`).

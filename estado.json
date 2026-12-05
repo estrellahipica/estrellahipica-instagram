@@ -1,5 +1,7 @@
 {
   "ultimo_tema_publicidad": 1,
-  "ultimo_tema_fecha": "2026-12-04",
-  "nota": "Tema 1 = 'Todo en un solo lugar' (publicado el 2026-12-04). El siguiente día con carreras toca el tema 2 (Calendario). Ver AGENTE.md > Temas de la publicidad."
+  "ultimo_estilo": 1,
+  "ultima_foto": "caballo-7.webp",
+  "ultima_fecha": "2026-12-04",
+  "nota": "Tema 1 (Todo en un solo lugar) y estilo 1 (Clasico) usados el 2026-12-04. El proximo dia con carreras: tema 2 (Calendario) y estilo 2 (Foto). Ver AGENTE.md."
 }
