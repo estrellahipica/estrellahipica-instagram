@@ -15,8 +15,8 @@ Corre en la nube de Claude, sobre el repositorio de GitHub `estrellahipica/estre
 
 ## Datos de la jornada
 
-- La web carga dos JSON con nombre que cambia (hash): `/static/prog.<hash>.json` y `/static/hojas.<hash>.json`.
-  Para hallar los nombres: descargar `https://estrellahipica.cl/` y los `.js` que referencia, y buscar `prog.` y `hojas.` (con `Invoke-WebRequest` en PowerShell).
+- La web es una app Streamlit: los nombres de los JSON (`/static/prog.<hash>.json` y `/static/hojas.<hash>.json`) **no están en el HTML**, llegan al cargar la página.
+  Para bajarlos: `bash datos.sh` → deja `trabajo/prog.json` y `trabajo/hojas.json` (abre la web con Chromium y captura esos archivos). Si falla, avisar y no inventar datos.
 - `prog`: carreras con clave `<HIP>-DD-MM-AAAA-N` (ej. `CHS-04-12-2026-6`, CHS = Club Hípico de Santiago).
   Campos: `h` hora, `d` distancia, `t` tipo, `ix` banda de índice, `m` nombre del premio, `n` número,
   `c` corredores = [número, nombre, stud, chaqueta, edad, índice, preparador, jinete, peso, …].
