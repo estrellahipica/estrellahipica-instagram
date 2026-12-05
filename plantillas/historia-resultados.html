@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<!-- Historia de resultados (tarea de la noche). Cambiar solo textos y datos. -->
+<style>
+body { width: 1080px; height: 1920px; }
+.rows { left: 62px; width: 960px; }
+.stats .row { grid-template-columns: 300px 64px 1fr; height: 80px; }
+.stats .row .lab { font-size: 40px; }
+.stats .row .val { font-size: 40px; padding-left: 8px; }
+.gan .row { grid-template-columns: 110px 1fr auto; height: 70px; }
+.gan .row .lab { font-size: 38px; font-weight: 600; }
+.gan .row .val { font-size: 38px; padding-left: 4px; }
+.gan .row .pago { font-size: 36px; font-weight: 700; color: #f2c14e; border-bottom: 2px dotted rgba(242,193,78,.38); height: 100%; display: flex; align-items: center; padding-left: 16px; }
+.gan .row:last-child .pago { border-bottom: none; }
+.fijo { position: absolute; left: 110px; right: 110px; top: 800px; height: 150px; border: 2px solid rgba(242,193,78,.6); border-radius: 28px;
+  background: rgba(242,193,78,.07); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.fijo .t { font-size: 34px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #f2c14e; }
+.fijo .v { font-size: 54px; }
+.sub { position: absolute; left: 0; right: 0; text-align: center; font-size: 34px; font-weight: 700; letter-spacing: 5px; text-transform: uppercase; color: #f2c14e; }
+</style></head>
+<body>
+  <!-- stadium lights -->
+  <div class="halo" style="left:-200px; top:150px"></div>
+  <div class="halo" style="right:-200px; top:150px"></div>
+  <div class="luz" style="left:-40px; top:230px"></div>
+  <div class="luz" style="right:-40px; top:230px"></div>
+
+  <div class="hair" style="left:0; top:146px; width:165px"></div>
+  <div class="hair r" style="right:0; top:146px; width:165px"></div>
+
+  <div class="logo" style="top:18px">
+    <img src="../logo.webp" style="width:190px">
+    <div class="m1" style="font-size:33px; margin-top:6px">ESTRELLA</div>
+    <div class="m2" style="font-size:22px">HÍPICA</div>
+    <div class="st" style="font-size:22px"><i></i>★<i></i></div>
+  </div>
+
+  <div class="card" style="top:402px; height:1262px"></div>
+
+  <div class="ribbon" style="top:358px; width:860px; height:94px"><span style="font-size:44px; letter-spacing:11px">Resultados de hoy</span></div>
+  <div class="spark" style="left:860px; top:330px"></div>
+
+  <!-- Hipódromo -->
+  <div class="serif" style="position:absolute; top:462px; left:0; right:0; text-align:center; font-size:152px; font-weight:500; line-height:1.15">Club Hípico</div>
+
+  <!-- Fecha y carreras -->
+  <div style="position:absolute; top:664px; left:0; right:0; display:flex; justify-content:center; align-items:center; gap:18px">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#f2c14e" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h1M11.5 14h1M15.5 14h1M7.5 17.5h1M11.5 17.5h1"/></svg>
+    <span class="serif" style="font-size:46px">Viernes 4 de diciembre · 18 carreras</span>
+  </div>
+
+  <div class="div" style="top:766px"><i style="width:340px"></i><b></b><i style="width:340px"></i></div>
+
+  <!-- El fijo: cómo le fue -->
+  <div class="fijo">
+    <div class="t">★ El fijo del día ★</div>
+    <div class="v serif">Tap Lucky: <span class="gold">¡ganó la C6!</span></div>
+  </div>
+
+  <!-- Cifras del pronóstico -->
+  <div class="rows stats" style="top:984px">
+    <div class="row"><div class="lab">1.er pronóstico</div>
+      <div class="ico"><svg width="42" height="42" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5"/><path d="M12 14v3M8.5 20h7M9.5 17h5v3h-5z"/></svg></div>
+      <div class="val">Ganó 6 de 18 carreras</div></div>
+    <div class="row"><div class="lab">Entre los 3</div>
+      <div class="ico"><svg width="42" height="42" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="#f2c14e"/></svg></div>
+      <div class="val">9 veces llegó 1º, 2º o 3º</div></div>
+    <div class="row"><div class="lab">Plenos</div>
+      <div class="ico"><svg width="42" height="42" viewBox="0 0 24 24"><path d="M12 2.6l2.83 5.74 6.33.92-4.58 4.47 1.08 6.3L12 17.05l-5.66 2.98 1.08-6.3L2.84 9.26l6.33-.92z"/></svg></div>
+      <div class="val">C3 y C6: los 3 en el marcador</div></div>
+  </div>
+
+  <!-- Ganadores destacados -->
+  <div class="sub" style="top:1262px">Ganadores destacados</div>
+  <div class="rows gan" style="top:1318px">
+    <div class="row"><div class="lab">C3</div><div class="val">One Kiss</div><div class="pago">pagó $3,30</div></div>
+    <div class="row"><div class="lab">C10</div><div class="val">Gusto A Poco</div><div class="pago">pagó $4,40</div></div>
+    <div class="row"><div class="lab">C17</div><div class="val">Town Of Trebbi</div><div class="pago">pagó $7,00</div></div>
+    <div class="row"><div class="lab">C18</div><div class="val">Cuarenta Y Cuatro</div><div class="pago">pagó $1,60</div></div>
+  </div>
+
+  <div class="line" style="top:1612px; width:700px"></div>
+
+  <div class="band" style="top:1736px"></div>
+  <div class="cta" style="top:1790px; width:560px; height:104px; font-size:56px; letter-spacing:.5px">estrellahipica.cl&nbsp;&nbsp;›</div>
+  <div class="spark" style="left:740px; top:1740px; transform:scale(.8)"></div>
+  <div class="disc" style="top:1690px; font-size:24px">Pronósticos estadísticos, no garantizan resultados. Juega con responsabilidad. +18</div>
+</body></html>
