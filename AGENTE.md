@@ -1,7 +1,7 @@
 # Agente Instagram · Estrella Hípica
 
 Instrucciones para las tareas programadas que preparan el contenido de Instagram de estrellahipica.cl.
-Corre en la nube de Claude, sobre el repositorio de GitHub `estrellahipica/estrella-instagram` (la raíz del repositorio es la carpeta de trabajo).
+Corre en la nube de Claude, sobre el repositorio de GitHub `estrellahipica/estrellahipica-instagram` (la raíz del repositorio es la carpeta de trabajo).
 
 ## Reglas que no se rompen
 
@@ -69,7 +69,7 @@ El texto de la publicación sigue la estructura de "Texto de la publicación de 
    `1-publicacion-web.png`, `2-historia-carreras.png`, `3-historia-programa.png`, `4-historia-datos.png`, `5-historia-fijo.png` (y de noche `7-historia-resultados.png`).
 6. `git add dias estado.json plantillas && git commit -m "Instagram AAAA-MM-DD" && git push origin main`.
    Si el push a `main` es rechazado, subir a la rama `imagenes` (`git push origin HEAD:imagenes`) y usar esa rama en los enlaces.
-7. Enlace público de cada imagen: `https://raw.githubusercontent.com/estrellahipica/estrella-instagram/<rama>/dias/AAAA-MM-DD/<archivo>.png`.
+7. Enlace público de cada imagen: `https://raw.githubusercontent.com/estrellahipica/estrellahipica-instagram/<rama>/dias/AAAA-MM-DD/<archivo>.png`.
    Comprobar con `curl -sI <url>` que responde `200` y `content-type: image/png` (puede tardar 1–2 min en estar disponible; reintentar).
 8. Programar las piezas en Buffer (conector Buffer), según la regla 1.
 ## Buffer
