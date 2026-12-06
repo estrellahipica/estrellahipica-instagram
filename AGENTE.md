@@ -76,7 +76,7 @@ Hay 3 estilos. **Se turnan por día con carreras**: todas las piezas del mismo d
 
 ## Proceso
 
-0. **Limpieza diaria (antes de todo, ya en `main` actualizada):** quitar lo que ya se usó y no se vuelve a usar: cada carpeta `dias/AAAA-MM-DD` anterior a hoy (y cualquier otra carpeta dentro de `dias/` que no sea de hoy) con `git rm -r`, y el contenido de `trabajo/`. Buffer guarda su propia copia de cada imagen al crear la publicación. No borrar nada más. Ese borrado va en el mismo commit del paso 6; anotar en el resumen qué se borró.
+0. **Limpieza diaria (antes de todo, ya en `main` actualizada):** quitar lo que ya se usó y no se vuelve a usar: cada carpeta `dias/AAAA-MM-DD` anterior a hoy (y cualquier otra carpeta dentro de `dias/` que no sea de hoy) con `git rm -r`, y el contenido de `trabajo/`. Excepción: si en Buffer queda alguna pieza de esa fecha sin publicar (borrador, programada o con error; revisar con `list_posts`), dejar esa carpeta, porque Buffer lee la imagen desde su enlace recién al publicar. No borrar nada más. Ese borrado va en el mismo commit del paso 6; anotar en el resumen qué se borró.
 1. Ir a la rama principal actualizada (`git checkout main && git pull`) y copiar `plantillas/*` a `trabajo/` (empezar siempre limpio: `rm -f trabajo/*.html trabajo/*.png trabajo/*.css; cp plantillas/* trabajo/`).
 2. Editar los HTML de `trabajo/` con los datos del día.
 3. Renderizar: `bash render.sh` (instala Playwright y Chromium si faltan; también acepta nombres: `bash render.sh historia-fijo`).
